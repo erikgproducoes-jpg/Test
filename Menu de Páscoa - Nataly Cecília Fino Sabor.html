@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu de Páscoa — Nataly Cecília Fino Sabor</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes / Alex Brush para caligrafia dourada, Playfair Display para títulos e Montserrat/Inter para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              pink: '#FDF2F5',
+              blush: '#FCE4EC',
+              rose: '#F8BBD0',
+              deep: '#9D4E67',
+              cream: '#FFFDF9',
+            },
+            gold: {
+              light: '#F3D878',
+              DEFAULT: '#D4AF37',
+              dark: '#B28C22',
+              shimmer: '#E5C158',
+            }
+          },
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -5px rgba(212, 175, 55, 0.12), 0 4px 12px -2px rgba(244, 143, 177, 0.12)',
+            card: '0 8px 24px rgba(157, 78, 103, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fundo aquarelado delicado inspirado na arte do catálogo */
+    body {
+      background-color: #FFFDF9;
+      background-image: 
+        radial-gradient(circle at 12% 8%, rgba(252, 228, 236, 0.75) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(248, 187, 208, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 18% 55%, rgba(252, 228, 236, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 85% 82%, rgba(243, 216, 120, 0.18) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #4A353B;
+    }
+
+    /* Efeito metálico dourado na caligrafia */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #B88A1E 0%, #E7C658 35%, #F5DC7A 55%, #C59624 85%, #E7C658 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(184, 138, 30, 0.18));
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #E8C766 50%, #C39B28 100%);
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Checkbox personalizado elegante */
+    .custom-checkbox:checked {
+      background-color: #D4AF37;
+      border-color: #D4AF37;
+    }
+
+    /* Ocultar barra de rolagem horizontal das abas mantendo funcionalidade */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pastel-rose selection:text-pastel-deep pb-28 md:pb-16">
+
+  <!-- Toast / Notificação Flutuante (Substitui alert()) -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Cabeçalho Elegante -->
+  <header class="relative overflow-hidden pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 border-b border-gold/25 bg-white/60 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- Ilustração delicada em SVG de Coelhinho & Flores -->
+      <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-pastel-blush to-white border-2 border-gold/40 shadow-soft mb-3">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 text-gold-dark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23 28C19.5 17 20 8 24.5 7C29 6 29.5 16 28.5 26" stroke="#C59624" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M41 28C44.5 17 44 8 39.5 7C35 6 34.5 16 35.5 26" stroke="#C59624" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M24 24C21.8 16.5 22.2 11 24.5 10.5C26.5 10 27 16 26.5 23" fill="#FCE4EC"/>
+          <path d="M40 24C42.2 16.5 41.8 11 39.5 10.5C37.5 10 37 16 37.5 23" fill="#FCE4EC"/>
+          <ellipse cx="32" cy="39" rx="15" ry="13" fill="#FFFDF9" stroke="#C59624" stroke-width="2.2"/>
+          <circle cx="26.5" cy="37" r="1.8" fill="#4A353B"/>
+          <circle cx="37.5" cy="37" r="1.8" fill="#4A353B"/>
+          <ellipse cx="23.5" cy="41" rx="2.5" ry="1.4" fill="#F8BBD0" opacity="0.8"/>
+          <ellipse cx="40.5" cy="41" rx="2.5" ry="1.4" fill="#F8BBD0" opacity="0.8"/>
+          <path d="M30.5 41.5L32 43L33.5 41.5" stroke="#D4849A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 44.5C30.2 46 31.8 45.5 32 43.5C32.2 45.5 33.8 46 35 44.5" stroke="#4A353B" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Florzinha na orelha -->
+          <circle cx="40" cy="24" r="3.5" fill="#F8BBD0" stroke="#C59624" stroke-width="1.2"/>
+          <circle cx="40" cy="24" r="1.2" fill="#D4AF37"/>
+        </svg>
+      </div>
+
+      <p class="uppercase tracking-[0.25em] text-xs sm:text-sm font-semibold text-gold-dark mb-1">
+        Edição Especial Artesanal
+      </p>
+      <h1 class="font-script text-5xl sm:text-7xl gold-gradient-text leading-tight py-1">
+        Menu de Páscoa
+      </h1>
+      <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pastel-deep tracking-wide -mt-1">
+        Nataly Cecília <span class="text-gold-dark font-normal">•</span> <span class="uppercase text-sm sm:text-base tracking-[0.2em] text-gold-dark font-semibold">Fino Sabor</span>
+      </h2>
+
+      <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-[#6D5159] leading-relaxed">
+        Escolha seus ovos, sabores e quantidades abaixo. Você pode <strong>marcar cada produto</strong>, personalizar sabores e adicionar <strong>várias combinações diferentes</strong> ao seu pedido antes de enviar direto para o nosso WhatsApp.
+      </p>
+
+      <!-- Barra de Navegação Rápida de Categorias -->
+      <nav aria-label="Categorias do Menu" class="mt-6 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <a href="#cat-infantis" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gold/30 text-pastel-deep hover:bg-pastel-blush transition shadow-sm">
+          🐰 Infantis
+        </a>
+        <a href="#cat-tradicionais" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gold/30 text-pastel-deep hover:bg-pastel-blush transition shadow-sm">
+          🍫 Tradicionais & Trufados
+        </a>
+        <a href="#cat-gourmet" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gold/30 text-pastel-deep hover:bg-pastel-blush transition shadow-sm">
+          ✨ Linha Gourmet (Colher)
+        </a>
+        <a href="#cat-lembrancinhas" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-gold/30 text-pastel-deep hover:bg-pastel-blush transition shadow-sm">
+          🎁 Kits & Lembrancinhas
+        </a>
+        <a href="#secao-pedido" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-pastel-deep text-white hover:opacity-95 transition shadow-sm flex items-center gap-1.5">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span>Finalizar (<span id="nav-cart-count">0</span>)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal: Catálogo + Resumo do Pedido -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- COLUNA ESQUERDA: CATÁLOGO DE PRODUTOS (8 colunas no desktop) -->
+      <div class="lg:col-span-8 space-y-10">
+
+        <!-- SEÇÃO 1: OVOS TRADICIONAIS INFANTIS -->
+        <section id="cat-infantis" class="scroll-mt-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/40"></span>
+            <h3 class="font-script text-4xl sm:text-5xl gold-gradient-text text-center">Linha Infantil</h3>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="container-infantis">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- SEÇÃO 2: OVOS TRADICIONAIS E TRUFADOS -->
+        <section id="cat-tradicionais" class="scroll-mt-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/40"></span>
+            <h3 class="font-script text-4xl sm:text-5xl gold-gradient-text text-center">Tradicionais & Trufados</h3>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="container-tradicionais">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- SEÇÃO 3: LINHA ESPECIAL GOURMET (OVOS E CORAÇÃO DE COLHER) -->
+        <section id="cat-gourmet" class="scroll-mt-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/40"></span>
+            <h3 class="font-script text-4xl sm:text-5xl gold-gradient-text text-center">Linha Especial Gourmet</h3>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="container-gourmet">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- SEÇÃO 4: KITS E LEMBRANCINHAS -->
+        <section id="cat-lembrancinhas" class="scroll-mt-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/40"></span>
+            <h3 class="font-script text-4xl sm:text-5xl gold-gradient-text text-center">Kits & Lembrancinhas</h3>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="container-lembrancinhas">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUNA DIREITA: CARRINHO / RESUMO DO PEDIDO & FORMULÁRIO WHATSAPP (4 colunas no desktop) -->
+      <aside id="secao-pedido" class="lg:col-span-4 lg:sticky lg:top-6 scroll-mt-6">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl border-2 border-gold/35 shadow-soft overflow-hidden">
+          <!-- Cabeçalho do Carrinho -->
+          <div class="bg-gradient-to-r from-pastel-pink via-pastel-blush to-pastel-pink px-6 py-4 border-b border-gold/25 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center border border-gold/40 text-gold-dark shadow-sm">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-pastel-deep leading-tight">Seu Pedido</h3>
+                <p class="text-xs text-[#7D5E67]">Confira os itens e finalize</p>
+              </div>
+            </div>
+            <button type="button" onclick="clearCart()" id="btn-clear-cart" class="hidden text-xs text-rose-600 hover:text-rose-800 underline font-medium">
+              Limpar tudo
+            </button>
+          </div>
+
+          <!-- Lista de Itens no Carrinho -->
+          <div class="p-5">
+            <div id="cart-items-list" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+              <!-- Estado Vazio -->
+              <div id="empty-cart-msg" class="text-center py-8 px-4 rounded-2xl bg-pastel-pink/50 border border-dashed border-gold/40">
+                <i data-lucide="sparkles" class="w-8 h-8 text-gold mx-auto mb-2 opacity-80"></i>
+                <p class="text-sm font-medium text-pastel-deep">Sua cesta de Páscoa está vazia</p>
+                <p class="text-xs text-[#7D5E67] mt-1">
+                  Marque os produtos desejados no catálogo, escolha sabores e tamanhos e clique em <strong>Adicionar</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Resumo de Valores -->
+            <div class="mt-5 pt-4 border-t border-gold/25 space-y-2">
+              <div class="flex justify-between text-xs text-[#7D5E67]">
+                <span>Total de unidades:</span>
+                <span id="summary-total-qty" class="font-semibold text-pastel-deep">0 itens</span>
+              </div>
+              <div class="flex justify-between items-baseline pt-1">
+                <span class="font-serif font-bold text-base text-pastel-deep">Valor Total a Pagar:</span>
+                <span id="summary-total-price" class="font-serif font-bold text-2xl text-gold-dark">R$ 0,00</span>
+              </div>
+            </div>
+
+            <!-- Formulário de Dados do Cliente -->
+            <form id="checkout-form" onsubmit="sendOrderWhatsApp(event)" class="mt-6 pt-5 border-t border-gold/25 space-y-4">
+              <h4 class="font-serif font-semibold text-sm text-pastel-deep flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-4 h-4 text-gold-dark"></i>
+                Dados para Encomenda
+              </h4>
+
+              <div>
+                <label for="customer-name" class="block text-xs font-semibold text-[#5E434B] mb-1">
+                  Nome Completo <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  required
+                  placeholder="Ex: Maria Clara Oliveira"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-gold/35 text-sm text-[#4A353B] placeholder-[#A48B92] focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition"
+                />
+              </div>
+
+              <div>
+                <label for="customer-phone" class="block text-xs font-semibold text-[#5E434B] mb-1">
+                  Telefone / WhatsApp <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  required
+                  oninput="maskPhone(this)"
+                  placeholder="Ex: (38) 99999-9999"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-gold/35 text-sm text-[#4A353B] placeholder-[#A48B92] focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition"
+                />
+              </div>
+
+              <div>
+                <label for="customer-notes" class="block text-xs font-semibold text-[#5E434B] mb-1">
+                  Observações Gerais (Opcional)
+                </label>
+                <textarea
+                  id="customer-notes"
+                  rows="2"
+                  placeholder="Ex: Data de retirada, entrega, recadinho para presente..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-pastel-cream border border-gold/35 text-sm text-[#4A353B] placeholder-[#A48B92] focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Botão Enviar para WhatsApp -->
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-2xl text-white font-semibold text-sm sm:text-base shadow-md flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+                <span>Enviar Pedido pelo WhatsApp</span>
+              </button>
+              <p class="text-[11px] text-center text-[#8C6D76]">
+                Atendimento: <strong>Nataly Cecília</strong> — (38) 99988-5120
+              </p>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Barra Flutuante Mobile para Acesso Rápido ao Total e Carrinho -->
+  <div id="mobile-floating-bar" class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-gold/40 px-4 py-3 shadow-[0_-8px_20px_rgba(157,78,103,0.12)] flex items-center justify-between">
+    <div>
+      <p class="text-[11px] text-[#7D5E67] font-medium">Total do Pedido (<span id="mobile-qty">0</span> itens)</p>
+      <p id="mobile-total" class="font-serif font-bold text-lg text-gold-dark leading-tight">R$ 0,00</p>
+    </div>
+    <a href="#secao-pedido" class="gold-btn text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow flex items-center gap-2">
+      <span>Ver Pedido</span>
+      <i data-lucide="arrow-down" class="w-4 h-4"></i>
+    </a>
+  </div>
+
+  <!-- Rodapé Discreto -->
+  <footer class="mt-16 pt-8 pb-6 border-t border-gold/20 text-center px-4">
+    <p class="font-script text-3xl gold-gradient-text mb-1">Nataly Cecília — Fino Sabor</p>
+    <p class="text-xs text-[#8C6D76]">
+      Nataly Cecília - Fino Sabor • Desenvolvido por <span class="font-semibold text-pastel-deep">Ericsson Produções</span>
+    </p>
+  </footer>
+
+  <!-- Lógica Completa da Aplicação -->
+  <script>
+    /**
+     * Catálogo Oficial fiel às imagens do Menu de Páscoa - Nataly Cecília Fino Sabor
+     */
+    const CATALOG = [
+      // 1. LINHA INFANTIL
+      {
+        id: 'infantil-tradicional',
+        section: 'container-infantis',
+        title: 'Ovos Tradicionais Infantis',
+        badge: 'Acompanha bombons e guloseimas',
+        flavorLabel: 'Sabor: Ao Leite Blend',
+        description: 'Os ovos Tradicionais Infantis acompanham bombons dentro e guloseimas deliciosas.',
+        icon: '🍬',
+        variants: [
+          { id: '160-op1', label: 'Casca 160G — Opção 1', price: 52.90 },
+          { id: '160-op2', label: 'Casca 160G — Opção 2', price: 72.90 },
+          { id: '250-op1', label: 'Casca 250G — Opção 1', price: 69.90 },
+          { id: '250-op2', label: 'Casca 250G — Opção 2', price: 89.90 },
+          { id: '350-op1', label: 'Casca 350G — Opção 1', price: 85.90 },
+          { id: '350-op2', label: 'Casca 350G — Opção 2', price: 105.90 },
+          { id: '500-op1', label: 'Casca 500G — Opção 1', price: 99.90 },
+          { id: '500-op2', label: 'Casca 500G — Opção 2', price: 119.90 }
+        ]
+      },
+      {
+        id: 'infantil-brinquedo',
+        section: 'container-infantis',
+        title: 'Ovos Tradicionais Infantis com Brinquedos',
+        badge: 'Com Surpresa Especial',
+        flavorLabel: 'Sabor: Ao Leite Blend',
+        description: 'Delicioso ovo infantil ao leite blend acompanhado de brinquedo especial.',
+        icon: '🎁',
+        variants: [
+          { id: '160-b-op1', label: 'Casca 160G — Opção 1', price: 52.90 },
+          { id: '160-b-op2', label: 'Casca 160G — Opção 2', price: 72.90 },
+          { id: '250-b-op1', label: 'Casca 250G — Opção 1', price: 99.90 },
+          { id: '250-b-op2', label: 'Casca 250G — Opção 2', price: 89.90 },
+          { id: '350-b-op1', label: 'Casca 350G — Opção 1', price: 85.90 },
+          { id: '350-b-op2', label: 'Casca 350G — Opção 2', price: 105.90 },
+          { id: '500-b-op1', label: 'Casca 500G — Opção 1', price: 99.90 },
+          { id: '500-b-op2', label: 'Casca 500G — Opção 2', price: 119.90 }
+        ]
+      },
+
+      // 2. TRADICIONAIS & TRUFADOS
+      {
+        id: 'ovos-tradicionais',
+        section: 'container-tradicionais',
+        title: 'Ovos Tradicionais',
+        badge: 'Bombons maciços dentro',
+        flavorLabel: 'Sabores: Ao Leite Blend ou Meio Amargo',
+        description: 'Acompanham bombons maciços dentro. Escolha o tipo da casca e adicione crocante se desejar.',
+        icon: '🍫',
+        shellOptions: ['Casca Ao Leite Blend', 'Casca Meio Amargo'],
+        extraAddon: { label: 'Com Crocante (+ R$ 10,00)', price: 10.00 },
+        variants: [
+          { id: 'trad-160', label: 'Casca 160G', price: 32.90 },
+          { id: 'trad-270', label: 'Casca 270G', price: 49.90 },
+          { id: 'trad-370', label: 'Casca 370G', price: 65.90 },
+          { id: 'trad-500', label: 'Casca 500G', price: 79.90 }
+        ]
+      },
+      {
+        id: 'ovos-trufados',
+        section: 'container-tradicionais',
+        title: 'Ovos Trufados',
+        badge: 'Escolha até 2 sabores',
+        flavorLabel: 'Duas bandas generosas recheadas',
+        description: 'Combinação perfeita de duas cascas de chocolate com recheios irresistíveis. Escolha 1 ou 2 sabores abaixo:',
+        icon: '✨',
+        multiFlavors: ['Maracujá', 'Brigadeiro Belga', 'Prestígio', 'Ninho', 'Dois Amores'],
+        maxFlavors: 2,
+        variants: [
+          { id: 'truf-150', label: 'Forma 150G — Peso aprox. 230G', price: 59.90 },
+          { id: 'truf-250', label: 'Forma 250G — Peso aprox. 470G', price: 99.90 },
+          { id: 'truf-350', label: 'Forma 350G — Peso aprox. 600G', price: 109.90 }
+        ]
+      },
+
+      // 3. LINHA ESPECIAL GOURMET (OVOS DE COLHER)
+      {
+        id: 'ninhotella',
+        section: 'container-gourmet',
+        title: 'Ninhotella',
+        badge: 'Ovo de Colher • Chocolate Nobre',
+        flavorLabel: 'Creme de Ninho com Nutella',
+        description: 'Uma combinação de creme de leite Ninho com Nutella. Finalizado com brigadeiros de Ninho e Nutella. Casca chocolate NOBRE.',
+        icon: '🥄',
+        variants: [
+          { id: 'ninho-250', label: 'Forma 250G — Peso aprox. 470G', price: 110.00 },
+          { id: 'ninho-350', label: 'Forma 350G — Peso aprox. 600G', price: 129.00 }
+        ]
+      },
+      {
+        id: 'ferrero-rocher',
+        section: 'container-gourmet',
+        title: 'O Ferrero Rocher',
+        badge: 'Ovo de Colher • Chocolate Nobre',
+        flavorLabel: 'Brigadeiro de Avelã & Nutella Pura',
+        description: 'Casca de chocolate nobre. Recheio brigadeiro cremoso de avelã e Nutella pura. Finalizado com brigadeiro, castanha e bombons Ferrero.',
+        icon: '🌰',
+        variants: [
+          { id: 'ferrero-250', label: 'Forma 250G — Peso aprox. 490G', price: 119.90 },
+          { id: 'ferrero-350', label: 'Forma 350G — Peso aprox. 630G', price: 139.90 }
+        ]
+      },
+      {
+        id: 'chocolatudo-belga',
+        section: 'container-gourmet',
+        title: 'O Chocolatudo Belga',
+        badge: 'Ovo de Colher • Chocolate Nobre',
+        flavorLabel: 'Brigadeiro Cremoso Belga',
+        description: 'Para quem não abre mão do nosso brigadeiro Belga! Recheio brigadeiro cremoso belga, finalizado com brigadeiros. Casca de chocolate nobre.',
+        icon: '🤎',
+        variants: [
+          { id: 'belga-250', label: 'Forma 250G — Peso aprox. 490G', price: 110.00 },
+          { id: 'belga-350', label: 'Forma 350G — Peso aprox. 600G', price: 129.90 }
+        ]
+      },
+      {
+        id: 'coracao-dois-amores',
+        section: 'container-gourmet',
+        title: 'Coração de Colher Dois Amores',
+        badge: 'Edição Especial Coração',
+        flavorLabel: 'Brigadeiro Belga + Mousse de Ninho',
+        description: 'Um dos favoritos! Combinação de brigadeiro belga com mousse de leite Ninho. Finalizado com brigadeiros, Kinder e morangos (podendo ter substituição).',
+        icon: '💝',
+        hasCustomNote: true,
+        customNotePlaceholder: 'Deseja alguma substituição nos morangos/finalização? (Opcional)',
+        variants: [
+          { id: 'coracao-500', label: 'Forma 500G — Peso aprox. 700G (Tamanho Único)', price: 139.90 }
+        ]
+      },
+
+      // 4. KITS E LEMBRANCINHAS
+      {
+        id: 'kit-encantado',
+        section: 'container-lembrancinhas',
+        title: 'Kit Encantado',
+        badge: 'Caixa Presenteável',
+        flavorLabel: '6 Ovinhos Personalizados de Coelhinho',
+        description: 'Caixa delicada com 6 ovinhos personalizados de coelhinho, com sabores variados.',
+        icon: '🎀',
+        variants: [
+          { id: 'kit-200', label: 'Forma Peso aprox. 200G', price: 55.90 }
+        ]
+      },
+      {
+        id: 'lembrancinha-colher',
+        section: 'container-lembrancinhas',
+        title: 'Lembrancinha — Ovo de Colher',
+        badge: 'Mimo de Páscoa • 150G',
+        flavorLabel: 'Escolha o sabor do recheio',
+        description: 'Delicioso mini ovo de colher de 150G embalado com laço especial para presentear.',
+        icon: '🌷',
+        singleFlavors: ['Brigadeiro Belga', 'Dois Amores'],
+        variants: [
+          { id: 'lemb-150', label: 'Unidade 150G', price: 29.90 }
+        ]
+      },
+      {
+        id: 'lembrancinha-coelhinho',
+        section: 'container-lembrancinhas',
+        title: 'Lembrancinha — Coelhinho Recheado',
+        badge: 'Mimo de Páscoa • 40G',
+        flavorLabel: 'Coelhinho de chocolate recheado',
+        description: 'Coelhinho de chocolate maciço e cremoso recheado de 40G.',
+        icon: '🐰',
+        variants: [
+          { id: 'coelho-40', label: 'Unidade 40G', price: 12.90 }
+        ]
+      }
+    ];
+
+    // Estado do Carrinho: array de objetos { cartItemId, productId, title, variantLabel, details, unitPrice, qty }
+    let cart = [];
+
+    // Formata número para Real Brasileiro (R$)
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Exibe notificação visual amigável (sem usar alert())
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-700'
+        : 'bg-pastel-deep text-white border-gold/60';
+
+      toast.className = `${bgClass} pointer-events-auto border px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <span>${type === 'error' ? '⚠️' : '✨'}</span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Renderiza todos os cards do catálogo
+    function renderCatalog() {
+      CATALOG.forEach(product => {
+        const container = document.getElementById(product.section);
+        if (!container) return;
+
+        const card = document.createElement('article');
+        card.id = `card-${product.id}`;
+        card.className = 'bg-white/95 backdrop-blur-sm rounded-3xl border border-gold/30 p-5 sm:p-6 shadow-card hover:border-gold/70 transition-all flex flex-col justify-between relative';
+
+        // HTML das opções de casca (Ovos Tradicionais)
+        let shellHTML = '';
+        if (product.shellOptions) {
+          shellHTML = `
+            <div class="mt-3">
+              <label class="block text-xs font-semibold text-[#5E434B] mb-1.5">Tipo de Casca:</label>
+              <div class="grid grid-cols-2 gap-2">
+                ${product.shellOptions.map((shell, idx) => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="shell-${product.id}" value="${shell}" ${idx === 0 ? 'checked' : ''} class="peer sr-only" />
+                    <div class="text-center text-xs py-2 px-2 rounded-xl border border-gold/30 bg-pastel-cream text-[#5E434B] peer-checked:bg-pastel-blush peer-checked:border-gold-dark peer-checked:font-semibold peer-checked:text-pastel-deep transition">
+                      ${shell.replace('Casca ', '')}
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // HTML do adicional opcional (Crocante + R$ 10,00)
+        let addonHTML = '';
+        if (product.extraAddon) {
+          addonHTML = `
+            <div class="mt-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-pastel-pink/70 px-3 py-2 rounded-xl border border-gold/25 w-full">
+                <input type="checkbox" id="addon-${product.id}" onchange="updateCardPreviewPrice('${product.id}')" class="w-4 h-4 rounded accent-[#D4AF37] cursor-pointer" />
+                <span class="text-xs font-medium text-pastel-deep">${product.extraAddon.label}</span>
+              </label>
+            </div>
+          `;
+        }
+
+        // HTML de Múltiplos Sabores (Ovos Trufados - até 2 sabores)
+        let multiFlavorHTML = '';
+        if (product.multiFlavors) {
+          multiFlavorHTML = `
+            <div class="mt-3">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold text-[#5E434B]">Sabores (escolha até ${product.maxFlavors}):</label>
+                <span id="flavor-counter-${product.id}" class="text-[11px] font-medium text-gold-dark">0/${product.maxFlavors} selecionados</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${product.multiFlavors.map(flavor => `
+                  <label class="cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      name="flavor-${product.id}"
+                      value="${flavor}"
+                      onchange="handleMultiFlavorChange('${product.id}', ${product.maxFlavors}, this)"
+                      class="peer sr-only"
+                    />
+                    <span class="inline-block text-xs px-3 py-1.5 rounded-full border border-gold/30 bg-pastel-cream text-[#5E434B] peer-checked:bg-pastel-deep peer-checked:text-white peer-checked:border-pastel-deep transition">
+                      ${flavor}
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // HTML de Sabor Único (Lembrancinha Ovo de Colher)
+        let singleFlavorHTML = '';
+        if (product.singleFlavors) {
+          singleFlavorHTML = `
+            <div class="mt-3">
+              <label class="block text-xs font-semibold text-[#5E434B] mb-1.5">Escolha o Sabor:</label>
+              <div class="grid grid-cols-2 gap-2">
+                ${product.singleFlavors.map((flavor, idx) => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="single-flavor-${product.id}" value="${flavor}" ${idx === 0 ? 'checked' : ''} class="peer sr-only" />
+                    <div class="text-center text-xs py-2 px-2 rounded-xl border border-gold/30 bg-pastel-cream text-[#5E434B] peer-checked:bg-pastel-blush peer-checked:border-gold-dark peer-checked:font-semibold peer-checked:text-pastel-deep transition">
+                      ${flavor}
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // HTML de Observação Específica (Coração de Colher)
+        let customNoteHTML = '';
+        if (product.hasCustomNote) {
+          customNoteHTML = `
+            <div class="mt-3">
+              <label for="note-${product.id}" class="block text-xs font-semibold text-[#5E434B] mb-1">Observação / Substituição:</label>
+              <input
+                type="text"
+                id="note-${product.id}"
+                placeholder="${product.customNotePlaceholder}"
+                class="w-full px-3 py-2 rounded-xl bg-pastel-cream border border-gold/30 text-xs text-[#4A353B] placeholder-[#A48B92] focus:outline-none focus:border-gold"
+              />
+            </div>
+          `;
+        }
+
+        // Seletor de Tamanho / Opção
+        const variantsHTML = `
+          <div class="mt-3">
+            <label for="variant-${product.id}" class="block text-xs font-semibold text-[#5E434B] mb-1">
+              ${product.variants.length > 1 ? 'Tamanho / Opção:' : 'Tamanho:'}
+            </label>
+            <select
+              id="variant-${product.id}"
+              onchange="updateCardPreviewPrice('${product.id}')"
+              class="w-full px-3 py-2.5 rounded-xl bg-pastel-cream border border-gold/40 text-xs sm:text-sm font-medium text-pastel-deep focus:outline-none focus:ring-2 focus:ring-gold/40"
+            >
+              ${product.variants.map((v, index) => `
+                <option value="${index}">${v.label} — ${formatBRL(v.price)}</option>
+              `).join('')}
+            </select>
+          </div>
+        `;
+
+        card.innerHTML = `
+          <div>
+            <!-- Topo do Card com Checkbox de Marcação do Produto -->
+            <div class="flex items-start justify-between gap-3">
+              <label class="flex items-start gap-2.5 cursor-pointer group flex-1">
+                <input
+                  type="checkbox"
+                  id="check-${product.id}"
+                  onchange="toggleCardHighlight('${product.id}')"
+                  class="mt-1 w-5 h-5 rounded-md border-gold accent-[#D4AF37] cursor-pointer shrink-0"
+                  title="Marcar este produto"
+                />
+                <div>
+                  <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-dark bg-pastel-pink px-2.5 py-0.5 rounded-full border border-gold/25 mb-1">
+                    ${product.icon} ${product.badge}
+                  </span>
+                  <h4 class="font-serif font-bold text-lg sm:text-xl text-pastel-deep group-hover:text-gold-dark transition leading-snug">
+                    ${product.title}
+                  </h4>
+                </div>
+              </label>
+            </div>
+
+            <p class="mt-2 text-xs text-[#6D5159] leading-relaxed">
+              ${product.description}
+            </p>
+
+            <!-- Opções Customizáveis -->
+            ${variantsHTML}
+            ${shellHTML}
+            ${addonHTML}
+            ${multiFlavorHTML}
+            ${singleFlavorHTML}
+            ${customNoteHTML}
+          </div>
+
+          <!-- Rodapé do Card: Quantidade (+ e -) e Botão Adicionar -->
+          <div class="mt-5 pt-4 border-t border-gold/20 flex items-center justify-between gap-3">
+            <div class="flex items-center bg-pastel-cream border border-gold/35 rounded-full p-1">
+              <button
+                type="button"
+                onclick="changeCardQty('${product.id}', -1)"
+                aria-label="Diminuir quantidade"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-pastel-deep hover:bg-pastel-blush font-bold transition"
+              >−</button>
+              <span id="qty-${product.id}" class="w-8 text-center text-sm font-bold text-pastel-deep select-none">1</span>
+              <button
+                type="button"
+                onclick="changeCardQty('${product.id}', 1)"
+                aria-label="Aumentar quantidade"
+                class="w-7 h-7 rounded-full flex items-center justify-center text-pastel-deep hover:bg-pastel-blush font-bold transition"
+              >+</button>
+            </div>
+
+            <button
+              type="button"
+              onclick="addToCart('${product.id}')"
+              class="flex-1 gold-btn text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-full shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Adicionar • <span id="btn-price-${product.id}">${formatBRL(product.variants[0].price)}</span></span>
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Inicializa ícones Lucide
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Destaca visualmente o card quando o checkbox do produto é marcado/desmarcado
+    function toggleCardHighlight(productId) {
+      const checkbox = document.getElementById(`check-${productId}`);
+      const card = document.getElementById(`card-${productId}`);
+      if (checkbox.checked) {
+        card.classList.add('ring-2', 'ring-gold', 'bg-pastel-pink/30');
+      } else {
+        card.classList.remove('ring-2', 'ring-gold', 'bg-pastel-pink/30');
+      }
+    }
+
+    // Limita seleção de múltiplos sabores (ex: até 2 sabores nos Ovos Trufados)
+    function handleMultiFlavorChange(productId, max, checkboxEl) {
+      const checkedBoxes = document.querySelectorAll(`input[name="flavor-${productId}"]:checked`);
+      if (checkedBoxes.length > max) {
+        checkboxEl.checked = false;
+        showToast(`Você pode escolher no máximo ${max} sabores para este ovo.`, 'error');
+        return;
+      }
+      const counter = document.getElementById(`flavor-counter-${productId}`);
+      if (counter) {
+        counter.textContent = `${checkedBoxes.length}/${max} selecionados`;
+      }
+    }
+
+    // Altera quantidade no seletor do card antes de adicionar
+    function changeCardQty(productId, delta) {
+      const qtyEl = document.getElementById(`qty-${productId}`);
+      let current = parseInt(qtyEl.textContent, 10) || 1;
+      current = Math.max(1, current + delta);
+      qtyEl.textContent = current;
+      updateCardPreviewPrice(productId);
+    }
+
+    // Atualiza o valor exibido no botão "Adicionar" conforme tamanho, adicional e quantidade
+    function updateCardPreviewPrice(productId) {
+      const product = CATALOG.find(p => p.id === productId);
+      const variantIdx = parseInt(document.getElementById(`variant-${productId}`).value, 10);
+      const variant = product.variants[variantIdx];
+      const qty = parseInt(document.getElementById(`qty-${productId}`).textContent, 10) || 1;
+
+      let unitPrice = variant.price;
+      if (product.extraAddon) {
+        const addonChecked = document.getElementById(`addon-${productId}`).checked;
+        if (addonChecked) unitPrice += product.extraAddon.price;
+      }
+
+      const btnPriceEl = document.getElementById(`btn-price-${productId}`);
+      if (btnPriceEl) {
+        btnPriceEl.textContent = formatBRL(unitPrice * qty);
+      }
+    }
+
+    // Adiciona item configurado ao carrinho (permite múltiplas variações do mesmo produto)
+    function addToCart(productId) {
+      const product = CATALOG.find(p => p.id === productId);
+      const variantIdx = parseInt(document.getElementById(`variant-${productId}`).value, 10);
+      const variant = product.variants[variantIdx];
+      const qty = parseInt(document.getElementById(`qty-${productId}`).textContent, 10) || 1;
+
+      let unitPrice = variant.price;
+      let detailsParts = [];
+
+      // Verifica Casca (Tradicionais)
+      if (product.shellOptions) {
+        const selectedShell = document.querySelector(`input[name="shell-${productId}"]:checked`);
+        if (selectedShell) detailsParts.push(selectedShell.value);
+      }
+
+      // Verifica Adicional Crocante
+      if (product.extraAddon) {
+        const addonChecked = document.getElementById(`addon-${productId}`).checked;
+        if (addonChecked) {
+          unitPrice += product.extraAddon.price;
+          detailsParts.push('Com Crocante (+R$ 10,00)');
+        }
+      }
+
+      // Verifica Múltiplos Sabores (Trufados)
+      if (product.multiFlavors) {
+        const selectedFlavors = Array.from(document.querySelectorAll(`input[name="flavor-${productId}"]:checked`)).map(cb => cb.value);
+        if (selectedFlavors.length === 0) {
+          showToast('Por favor, selecione pelo menos 1 sabor para o Ovo Trufado.', 'error');
+          return;
+        }
+        detailsParts.push(`Sabores: ${selectedFlavors.join(' + ')}`);
+      }
+
+      // Verifica Sabor Único (Lembrancinha Ovo de Colher)
+      if (product.singleFlavors) {
+        const selectedSingle = document.querySelector(`input[name="single-flavor-${productId}"]:checked`);
+        if (selectedSingle) {
+          detailsParts.push(`Sabor: ${selectedSingle.value}`);
+        }
+      }
+
+      // Verifica Observação Específica (Coração de Colher)
+      if (product.hasCustomNote) {
+        const noteVal = document.getElementById(`note-${productId}`).value.trim();
+        if (noteVal) {
+          detailsParts.push(`Obs: ${noteVal}`);
+        }
+      }
+
+      // Marca automaticamente o checkbox do produto como selecionado
+      const checkEl = document.getElementById(`check-${productId}`);
+      if (checkEl && !checkEl.checked) {
+        checkEl.checked = true;
+        toggleCardHighlight(productId);
+      }
+
+      const detailsString = detailsParts.join(' • ');
+      const signature = `${product.id}|${variant.id}|${detailsString}`;
+
+      // Se já existir exatamente a mesma combinação, soma a quantidade
+      const existingItem = cart.find(item => item.signature === signature);
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        cart.push({
+          cartItemId: Date.now() + Math.random().toString(16).slice(2),
+          signature,
+          productId: product.id,
+          title: product.title,
+          variantLabel: variant.label,
+          details: detailsString,
+          unitPrice,
+          qty
+        });
+      }
+
+      // Reseta quantidade do card para 1
+      document.getElementById(`qty-${productId}`).textContent = '1';
+      updateCardPreviewPrice(productId);
+
+      renderCart();
+      showToast(`${qty}x ${product.title} adicionado ao seu pedido!`);
+    }
+
+    // Altera quantidade diretamente dentro do carrinho
+    function updateCartItemQty(cartItemId, delta) {
+      const idx = cart.findIndex(i => i.cartItemId === cartItemId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    // Remove item específico do carrinho
+    function removeCartItem(cartItemId) {
+      cart = cart.filter(i => i.cartItemId !== cartItemId);
+      renderCart();
+    }
+
+    // Limpa todo o carrinho
+    function clearCart() {
+      cart = [];
+      document.querySelectorAll('input[id^="check-"]').forEach(cb => {
+        cb.checked = false;
+        toggleCardHighlight(cb.id.replace('check-', ''));
+      });
+      renderCart();
+      showToast('Cesta limpa com sucesso.');
+    }
+
+    // Renderiza o resumo do pedido e recalcula totais
+    function renderCart() {
+      const listEl = document.getElementById('cart-items-list');
+      const emptyMsg = document.getElementById('empty-cart-msg');
+      const clearBtn = document.getElementById('btn-clear-cart');
+
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      cart.forEach(item => {
+        totalQty += item.qty;
+        totalPrice += item.unitPrice * item.qty;
+      });
+
+      // Atualiza contadores e totais (Desktop, Nav e Barra Mobile)
+      document.getElementById('nav-cart-count').textContent = totalQty;
+      document.getElementById('mobile-qty').textContent = totalQty;
+      document.getElementById('mobile-total').textContent = formatBRL(totalPrice);
+      document.getElementById('summary-total-qty').textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`;
+      document.getElementById('summary-total-price').textContent = formatBRL(totalPrice);
+
+      if (cart.length === 0) {
+        clearBtn.classList.add('hidden');
+        listEl.innerHTML = '';
+        listEl.appendChild(emptyMsg);
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      listEl.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-pastel-pink/50 border border-gold/25 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h5 class="font-serif font-bold text-sm text-pastel-deep leading-snug">${item.title}</h5>
+              <p class="text-xs font-medium text-[#6D5159]">${item.variantLabel}</p>
+              ${item.details ? `<p class="text-[11px] text-gold-dark font-medium mt-0.5">${item.details}</p>` : ''}
+            </div>
+            <button
+              type="button"
+              onclick="removeCartItem('${item.cartItemId}')"
+              title="Remover item"
+              class="text-rose-400 hover:text-rose-600 p-1 transition"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-gold/15">
+            <div class="flex items-center bg-white border border-gold/30 rounded-full px-1 py-0.5">
+              <button type="button" onclick="updateCartItemQty('${item.cartItemId}', -1)" class="w-6 h-6 rounded-full text-xs font-bold text-pastel-deep hover:bg-pastel-blush">−</button>
+              <span class="w-7 text-center text-xs font-bold text-pastel-deep">${item.qty}</span>
+              <button type="button" onclick="updateCartItemQty('${item.cartItemId}', 1)" class="w-6 h-6 rounded-full text-xs font-bold text-pastel-deep hover:bg-pastel-blush">+</button>
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] text-[#8C6D76]">${formatBRL(item.unitPrice)} un.</span>
+              <span class="font-bold text-sm text-pastel-deep">${formatBRL(item.unitPrice * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Máscara simples para telefone brasileiro
+    function maskPhone(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (v.length > 0) {
+        v = v.replace(/^(\d{0,2})/, '($1');
+      }
+      input.value = v;
+    }
+
+    // Valida dados, formata mensagem completa e abre o WhatsApp
+    function sendOrderWhatsApp(event) {
+      event.preventDefault();
+
+      if (cart.length === 0) {
+        showToast('Adicione pelo menos um produto ao seu pedido antes de enviar!', 'error');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const notes = document.getElementById('customer-notes').value.trim();
+
+      if (!name || phone.replace(/\D/g, '').length < 10) {
+        showToast('Preencha corretamente seu Nome Completo e Telefone/WhatsApp.', 'error');
+        return;
+      }
+
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      const itemsFormatted = cart.map((item, idx) => {
+        const subtotal = item.unitPrice * item.qty;
+        totalQty += item.qty;
+        totalPrice += subtotal;
+
+        let line = `*${idx + 1}. ${item.title}* (${item.qty}x)\n`;
+        line += `   • Tamanho/Opção: ${item.variantLabel}\n`;
+        if (item.details) {
+          line += `   • Detalhes: ${item.details}\n`;
+        }
+        line += `   • Valor: ${formatBRL(item.unitPrice)} un. | Subtotal: *${formatBRL(subtotal)}*`;
+        return line;
+      }).join('\n\n');
+
+      let message = `🐰✨ *PEDIDO DE PÁSCOA — NATALY CECÍLIA FINO SABOR* ✨🍫\n\n`;
+      message += `👤 *Cliente:* ${name}\n`;
+      message += `📱 *Telefone:* ${phone}\n`;
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+      message += `🛍️ *ITENS DO PEDIDO:*\n\n`;
+      message += `${itemsFormatted}\n`;
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+      message += `📦 *Total de Unidades:* ${totalQty}\n`;
+      message += `💰 *VALOR TOTAL A PAGAR:* *${formatBRL(totalPrice)}*\n`;
+
+      if (notes) {
+        message += `\n📝 *Observações:* ${notes}\n`;
+      }
+
+      message += `\nAguardo confirmação da encomenda! 🌸`;
+
+      // Número oficial atualizado: (38) 99988-5120 (Nataly Cecília)
+      const targetPhone = '5538999885120';
+      const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+
+      showToast('Redirecionando para o WhatsApp com seu pedido...');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Inicializa o catálogo ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
